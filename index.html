@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LingoWave - A premium, instant text translation web application powered by modern APIs. Translate voice and text across 30+ languages.">
+  <title>LingoWave | Premium Text Translation</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">   
+        <div class="brand-logo">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div class="brand-name">
+          <h1>Text Translate</h1>
+          <span>Smart Translation Engine</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="toggle-history-btn" class="icon-btn-secondary" title="View History & Saved">
+          <i class="fa-solid fa-history"></i>
+          <span class="btn-text">History</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <!-- Translator Card -->
+      <div class="translator-card">
+        
+        <!-- Controls Bar -->
+        <div class="translator-controls">
+          <!-- Source Language Dropdown -->
+          <div class="lang-select-container">
+            <button id="src-lang-btn" class="lang-select-btn">
+              <span class="selected-lang-flag"><i class="fa-solid fa-earth-americas"></i></span>
+              <span class="selected-lang-name">Detect Language</span>
+              <i class="fa-solid fa-chevron-down caret"></i>
+            </button>
+            <div id="src-lang-dropdown" class="lang-dropdown hidden">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="lang-search-input" placeholder="Search language...">
+              </div>
+              <ul class="lang-list" id="src-lang-list">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Swap Button -->
+          <button id="swap-langs-btn" class="swap-btn" title="Swap Languages">
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </button>
+
+          <!-- Target Language Dropdown -->
+          <div class="lang-select-container">
+            <button id="tgt-lang-btn" class="lang-select-btn">
+              <span class="selected-lang-flag">🇺🇸</span>
+              <span class="selected-lang-name">English</span>
+              <i class="fa-solid fa-chevron-down caret"></i>
+            </button>
+            <div id="tgt-lang-dropdown" class="lang-dropdown hidden">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="lang-search-input" placeholder="Search language...">
+              </div>
+              <ul class="lang-list" id="tgt-lang-list">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Panels Grid -->
+        <div class="text-panels">
+          <!-- Source Panel -->
+          <div class="panel source-panel">
+            <textarea id="source-text" placeholder="Type or paste text to translate... (e.g., Hello, how are you?)" maxlength="1000"></textarea>
+            <button id="clear-text-btn" class="clear-btn hidden" title="Clear text">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="panel-footer">
+              <div class="left-actions">
+                <button id="voice-input-btn" class="panel-action-btn" title="Voice Input (Speech-to-Text)">
+                  <i class="fa-solid fa-microphone"></i>
+                </button>
+                <button id="tts-source-btn" class="panel-action-btn" title="Listen (Text-to-Speech)">
+                  <i class="fa-solid fa-volume-high"></i>
+                </button>
+              </div>
+              <div class="right-info">
+                <span id="char-counter">0 / 1000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Target Panel -->
+          <div class="panel target-panel">
+            <div class="translation-wrapper">
+              <div id="target-text-placeholder" class="translation-placeholder">
+                Translation will appear here...
+              </div>
+              <div id="target-text" class="translation-output hidden"></div>
+              
+              <!-- Loader Shimmer -->
+              <div id="translation-loader" class="loader-shimmer hidden">
+                <div class="line"></div>
+                <div class="line short"></div>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <div class="left-actions">
+                <button id="tts-target-btn" class="panel-action-btn disabled" title="Listen Translation" disabled>
+                  <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button id="copy-target-btn" class="panel-action-btn disabled" title="Copy Translation" disabled>
+                  <i class="fa-solid fa-copy"></i>
+                </button>
+                <button id="save-translation-btn" class="panel-action-btn disabled" title="Bookmark Translation" disabled>
+                  <i class="fa-regular fa-star"></i>
+                </button>
+              </div>
+              <div class="right-info">
+                <span id="detected-lang-badge" class="detected-badge hidden">Detected: English</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manual Translate Trigger (mainly for small screens / fallback if auto-translate is slow) -->
+        <div class="translate-action-wrapper">
+          <button id="translate-trigger-btn" class="translate-main-btn">
+            <span>Translate Text</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Slide-out Sidebar for History & Saved -->
+    <aside id="history-sidebar" class="history-sidebar">
+      <div class="sidebar-header">
+        <h2>History & Saved</h2>
+        <button id="close-sidebar-btn" class="close-sidebar-btn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="sidebar-tabs">
+        <button id="tab-history" class="tab-btn active">History</button>
+        <button id="tab-favorites" class="tab-btn">Bookmarked</button>
+      </div>
+      <div class="sidebar-content">
+        <!-- History List -->
+        <div id="history-panel" class="tab-panel active">
+          <div class="panel-header">
+            <button id="clear-history-btn" class="text-link-btn">Clear All</button>
+          </div>
+          <div id="history-list" class="list-container">
+            <!-- Dynamically populated -->
+            <div class="empty-state">
+              <i class="fa-solid fa-folder-open"></i>
+              <p>No translation history yet.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Saved List -->
+        <div id="favorites-panel" class="tab-panel">
+          <div class="panel-header">
+            <button id="clear-favorites-btn" class="text-link-btn">Clear All</button>
+          </div>
+          <div id="favorites-list" class="list-container">
+            <!-- Dynamically populated -->
+            <div class="empty-state">
+              <i class="fa-solid fa-star"></i>
+              <p>No bookmarked translations yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <!-- Overlay for Sidebar -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <!-- Custom JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
